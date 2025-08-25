@@ -1,17 +1,17 @@
 using TestProject.Data;
+using TestProject.Services;
+using TestProject.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<ILoggedMealService, LoggedMealService>();
+builder.Services.AddScoped<IDailyCalorieService, DailyCalorieService>();
 builder.Services.AddDbContext<FoodEntryContext>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

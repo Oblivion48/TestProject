@@ -7,10 +7,8 @@ namespace TestProject.Data
     {
         public string DbPath { get; }
 
-        public DbSet<FoodDefinition> FoodDefinitions;
-        public DbSet<MealDefinition> MealDefinitions;
-        public DbSet<Profile> Profiles;
-        public DbSet<LoggedMeal> LoggedMeals;
+        public DbSet<Profile> Profiles { get; set; }
+        public DbSet<LoggedMeal> LoggedMeals { get; set; }
 
         public FoodEntryContext()
         {
@@ -19,9 +17,11 @@ namespace TestProject.Data
             DbPath = Path.Join(path, "FoodDatabase.db");
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder options)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            options.UseSqlite($"Data Source={DbPath}");
+            base.OnModelCreating(modelBuilder);
         }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder options) => options.UseSqlite($"Data Source={DbPath};foreign keys=true;");
     }
 }

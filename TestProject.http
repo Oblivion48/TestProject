@@ -1,6 +1,29 @@
-@TestProject_HostAddress = http://localhost:5062
+@URL = http://localhost:5062
 
-GET {{TestProject_HostAddress}}/weatherforecast/
+GET {{URL}}/api/fooddefinition/
 Accept: application/json
 
 ###
+
+POST {{URL}}/api/loggedmeal/
+Content-Type: application/json
+{
+  "name": "Michael's Meal 4",
+  "calories" : 200,
+  "dateLogged": "2023-10-25T08:30:00Z",
+  "profileId": 100
+}
+
+###
+
+POST {{URL}}/api/profile/
+Content-Type: application/json
+{
+  "name": "Gemma"
+}
+
+
+###
+
+GET {{URL}}/api/profile/calorie/1
+Accept: application/json
