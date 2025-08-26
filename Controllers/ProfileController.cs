@@ -39,14 +39,23 @@ namespace TestProject.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> CreateProfile(Profile newProfile)
+        public async Task<ActionResult> CreateProfile(Profile profile)
         {
-            if (newProfile == null)
+            if (profile == null)
                 return BadRequest();
 
-            EntityEntry<Profile> result = await m_db.Profiles.AddAsync(newProfile);
-            await m_db.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetProfile), new { id = result.Entity.Id }, result.Entity);
+            Profile? existingProfile = m_db.Profiles.Where(x => x.Name == profile.Name).FirstOrDefault();
+
+            if (existingProfile == null)
+            {
+                EntityEntry<Profile> result = await m_db.Profiles.AddAsync(profile);
+                await m_db.SaveChangesAsync();
+                return CreatedAtAction(nameof(GetProfile), new { id = result.Entity.Id }, result.Entity);
+            }
+            else
+            {
+                return Ok(existingProfile);
+            }
         }
     }
 }
